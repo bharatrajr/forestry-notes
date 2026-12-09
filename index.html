@@ -179,7 +179,7 @@ mark{background:color-mix(in srgb,var(--acc) 45%,transparent);color:inherit;bord
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-label="Quick quiz"><div class="box" id="box"></div></div>
 
 <style>
-.sheet{position:fixed;inset:0;z-index:30;background:rgba(6,20,14,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(6,20,14,.55);display:none;align-items:flex-end;justify-content:center}
 .sheet.open{display:flex}
 .sbox{background:var(--bg);width:100%;max-width:760px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px max(16px,3vw) calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.3)}
 .sbox h3{font:700 22px/1.2 Literata,Georgia,serif;margin:0}
@@ -228,14 +228,51 @@ a.tg{text-decoration:none;color:var(--ink)}
 .grades button small{font-weight:500;font-size:12px;color:var(--mute)}
 .grades .g1{border-color:#d1453b}.grades .g2{border-color:#c98a1b}.grades .g3{border-color:var(--leaf)}.grades .g4{border-color:#3b7fd1}
 .showb{width:100%;min-height:58px;margin-top:18px;font-size:17px}
-.rcount{display:flex;gap:12px;font-size:14px;font-weight:700}
-.rcount .n{color:#3b7fd1}.rcount .l{color:#d1453b}.rcount .d{color:var(--leaf)}
 .act.on.d{background:color-mix(in srgb,#d1453b 14%,var(--bg));border-color:#d1453b}
+/* full-screen Cards section */
+.rpanel{position:fixed;inset:0;z-index:25;background:var(--bg);display:none}
+.rpanel.open{display:block}
+.rfull{height:100%;display:flex;flex-direction:column}
+.rbar{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,3vw) 10px;background:var(--deep);color:#fff;flex:none}
+.rbar h2{flex:1;margin:0;font:700 19px/1.2 Literata,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbk{width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
+.rbar .act{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
+.rbody{flex:1;overflow:auto;width:100%;max-width:720px;margin:0 auto;padding:18px max(16px,3vw) 24px;box-sizing:border-box}
+.decks{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0 18px}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;background:var(--pale)}
+.deck{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:60px;padding:10px 14px;border:0;border-top:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.deck:hover{background:var(--pale)}
+.deck b{display:block;font-size:16px}.deck small{color:var(--mute);font-size:13px}
+.deck.all b{color:var(--leaf)}
+.rcount{display:inline-flex;gap:0;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.rcount>span{min-width:46px;text-align:right}
+.dh .rcount>span{font-size:12px}
+.rcount .n{color:#3b7fd1}.rcount .l{color:#d1453b}.rcount .d{color:var(--leaf)}
+.rcount [data-z]{opacity:.35}
+.rstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.rstats div{background:var(--pale);border-radius:12px;padding:10px 12px}
+.rstats b{display:block;font-size:20px}.rstats span{font-size:13px;color:var(--mute)}
+.over{display:flex;flex-direction:column;justify-content:center}
+.ovc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin:10px 0 24px}
+.ovc b{display:block;font:700 clamp(40px,10vw,60px)/1 Literata,Georgia,serif}
+.ovc b.n{color:#3b7fd1}.ovc b.l{color:#d1453b}.ovc b.d{color:var(--leaf)}
+.ovc span{color:var(--mute);font-weight:600}
+.done{text-align:center;padding:20px;background:var(--pale);border-radius:14px}.done b{font-size:20px;color:var(--leaf)}
+.keys{text-align:center;margin-top:22px}
+.rv .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rv .meta .rcount>span{min-width:30px}
+.rv .meta em{color:#d1453b;font-style:normal}
+.scr-study .rbody{display:flex;flex-direction:column}
+.scr-study .rv{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 0}
+.scr-study .front{font-size:clamp(21px,4.5vw,27px)}
+.scr-study .back{font-size:20px}
+.rfoot{flex:none;width:100%;max-width:720px;margin:0 auto;box-sizing:border-box;padding:10px max(12px,3vw) calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}
+.rfoot .showb,.rfoot .grades{margin-top:0}
 #rbox [hidden]{display:none!important}
 .rtools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .tg .badge{display:inline-block;min-width:1.5em;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--leaf);color:#fff;font-size:12px;line-height:1.6}
 </style>
-<div class="dlg" id="rdlg" role="dialog" aria-modal="true" aria-label="Review starred cards"><div class="box" id="rbox"></div></div>
+<div class="rpanel" id="rdlg" role="dialog" aria-modal="true" aria-label="Cards"><div id="rbox"></div></div>
 
 <div class="sheet" id="ss" role="dialog" aria-modal="true" aria-label="Settings"><div class="sbox set">
  <div class="qtop"><h3>Settings</h3><button class="act" id="sx">Close</button></div>
@@ -446,8 +483,10 @@ const today=()=>{const d=new Date(Date.now()-4*36e5);return d.getFullYear()+'-'+
 const endOfDay=()=>{const d=new Date(Date.now()-4*36e5);d.setHours(24+4,0,0,0);return d.getTime()};
 function dayReset(){if(S.newDay!==today()){S.newDay=today();S.newDone=0}}
 const isNew=id=>!S.srs[id];
-function counts(){dayReset();const now=Date.now(),eod=endOfDay();let n=0,l=0,d=0;
-  stars.forEach(id=>{const c=S.srs[id];if(!c)n++;else if(c.q==='l'){if(c.due<=now+LEARN_AHEAD)l++}else if(c.due<eod)d++});
+const BYID=new Map(Q.map(x=>[x[8],x]));
+const inDeck=(id,ch)=>ch<0||(BYID.get(id)||[])[0]===ch;
+function counts(ch=-1){dayReset();const now=Date.now(),eod=endOfDay();let n=0,l=0,d=0;
+  stars.forEach(id=>{if(!inDeck(id,ch))return;const c=S.srs[id];if(!c)n++;else if(c.q==='l'){if(c.due<=now+LEARN_AHEAD)l++}else if(c.due<eod)d++});
   return {n:Math.min(n,Math.max(0,S.newLimit-S.newDone)),l,d}}
 function revBadge(){const c=counts(),t=c.n+c.l+c.d;$('revN').textContent=t;$('revN').style.opacity=t?1:.45}
 // what each button would do: returns the new card state
@@ -469,54 +508,85 @@ function nextState(c,g){
   c.rp++;return c}
 const lab=c=>c.q==='r'?fmt(c.iv*DAY):fmt(c.due-Date.now());
 const fmt=ms=>{const m=ms/MIN;if(m<60)return Math.max(1,Math.round(m))+'m';const h=m/60;if(h<24)return Math.round(h)+'h';const d=ms/DAY;if(d<30)return Math.round(d)+'d';if(d<365)return (d/30).toFixed(1).replace(/\.0$/,'')+'mo';return (d/365).toFixed(1).replace(/\.0$/,'')+'y'};
+// Cards section: a full-screen space of its own, like the Anki app.
+// Screens: decks (all starred + one deck per chapter) -> overview -> study. Back goes up one level
+// (the phone's back button too).
 let RV=null;
 function pickCard(){
-  dayReset();const now=Date.now(),eod=endOfDay(),ids=[...stars];
+  dayReset();const now=Date.now(),eod=endOfDay(),ids=[...stars].filter(id=>inDeck(id,RV.ch)&&BYID.has(id));
   const learn=ids.filter(id=>S.srs[id]&&S.srs[id].q==='l'&&S.srs[id].due<=now).sort((a,b)=>S.srs[a].due-S.srs[b].due);
   if(learn.length)return learn[0];
   const due=ids.filter(id=>S.srs[id]&&S.srs[id].q==='r'&&S.srs[id].due<eod).sort((a,b)=>S.srs[a].due-S.srs[b].due);
   const nw=S.newDone<S.newLimit?ids.filter(isNew):[];
-  // mix new cards in among reviews, like Anki
-  if(due.length&&nw.length)return (RV.cnt%4===3)?nw[0]:due[0];
+  if(due.length&&nw.length)return (RV.cnt%4===3)?nw[0]:due[0]; // mix new cards in among reviews
   if(due.length)return due[0];if(nw.length)return nw[0];
   const ahead=ids.filter(id=>S.srs[id]&&S.srs[id].q==='l'&&S.srs[id].due<=now+LEARN_AHEAD).sort((a,b)=>S.srs[a].due-S.srs[b].due);
   return ahead.length?ahead[0]:null}
-function openR(){RV={cnt:0,show:false,id:null,undo:null};$('rdlg').classList.add('open');drawR()}
-function closeR(){$('rdlg').classList.remove('open');RV=null;revBadge();renderList(false)}
+const deckName=ch=>ch<0?'All starred':CH[ch];
+const cnum=(c,big)=>'<span class="rcount'+(big?' big':'')+'"><span class="n"'+(c.n?'':' data-z')+'>'+c.n+'</span><span class="l"'+(c.l?'':' data-z')+'>'+c.l+'</span><span class="d"'+(c.d?'':' data-z')+'>'+c.d+'</span></span>';
+function openR(){RV={scr:'decks',ch:-1,cnt:0,show:false,id:null,undo:null};$('rdlg').classList.add('open');document.body.style.overflow='hidden';history.pushState({rv:1},'');drawR()}
+function closeR(){$('rdlg').classList.remove('open');document.body.style.overflow='';RV=null;revBadge();renderList(false);renderStats()}
+function rvBack(){if(RV.scr==='study'){RV.scr='over';RV.undo=null}else if(RV.scr==='over')RV.scr='decks';else return closeR();drawR()}
+addEventListener('popstate',()=>{if(!RV)return;rvBack();if(RV)history.pushState({rv:1},'')});
+const goBack=()=>history.state&&history.state.rv?history.back():rvBack();
+function bar(title,right){return '<header class="rbar"><button class="rbk" id="rbk" aria-label="Back">←</button><h2>'+esc(title)+'</h2><span class="rr">'+(right||'')+'</span></header>'}
 function drawR(){
-  const B=$('rbox'),c=counts(),head='<div class="qtop"><span class="rcount"><span class="n" title="New">'+c.n+'</span><span class="l" title="Learning">'+c.l+'</span><span class="d" title="To review">'+c.d+'</span></span><span style="display:flex;gap:6px">'+(RV.undo?'<button class="act" id="ru">Undo</button>':'')+'<button class="act" id="rx">Close</button></span></div>';
+  const B=$('rbox');B.className='rfull scr-'+RV.scr;
+  if(RV.scr==='decks'){
+    const decks=[-1].concat(CH.map((_,i)=>i).filter(i=>[...stars].some(id=>inDeck(id,i))));
+    const all=[...stars].filter(id=>BYID.has(id)),mat=all.filter(id=>S.srs[id]&&S.srs[id].q==='r'&&S.srs[id].iv>=21).length,yng=all.filter(id=>S.srs[id]).length-mat;
+    B.innerHTML=bar('Cards','<button class="act" id="rset">Settings</button>')+'<div class="rbody">'+
+     '<p class="note">Every fact you star becomes a card here. Tap a deck to study it.</p>'+
+     '<div class="decks" role="list"><div class="dh"><span>Deck</span><span class="rcount"><span class="n">New</span><span class="l">Learn</span><span class="d">Due</span></span></div>'+
+     decks.map(i=>{const c=counts(i),t=[...stars].filter(id=>inDeck(id,i)&&BYID.has(id)).length;return '<button class="deck'+(i<0?' all':'')+'" data-ch="'+i+'" role="listitem"><span><b>'+esc(deckName(i))+'</b><small>'+t+' card'+(t===1?'':'s')+'</small></span>'+cnum(c)+'</button>'}).join('')+'</div>'+
+     '<div class="rstats"><div><b>'+all.length+'</b><span>cards</span></div><div><b>'+all.filter(isNew).length+'</b><span>new</span></div><div><b>'+yng+'</b><span>young</span></div><div><b>'+mat+'</b><span>mature (21d+)</span></div><div><b>'+S.newDone+'/'+S.newLimit+'</b><span>new today</span></div></div>'+
+     (all.length?'':'<p class="note">No starred facts yet. Tap <b>Star</b> on any fact in your notes.</p>')+'</div>';
+    return}
+  if(RV.scr==='over'){
+    const c=counts(RV.ch),any=c.n+c.l+c.d,nx=[...stars].filter(id=>inDeck(id,RV.ch)).map(id=>S.srs[id]).filter(Boolean).map(s=>s.due).sort((a,b)=>a-b)[0];
+    B.innerHTML=bar(deckName(RV.ch))+'<div class="rbody over">'+
+     '<div class="ovc"><div><b class="n">'+c.n+'</b><span>New</span></div><div><b class="l">'+c.l+'</b><span>Learning</span></div><div><b class="d">'+c.d+'</b><span>To review</span></div></div>'+
+     (any?'<button class="tg q showb" id="rgo">Study now</button>':'<div class="done"><b>Congratulations!</b><p>You have finished this deck for now.'+(nx?' Next card is due in '+fmt(Math.max(MIN,nx-Date.now()))+'.':'')+(S.newDone>=S.newLimit&&[...stars].some(id=>inDeck(id,RV.ch)&&isNew(id))?' Today’s limit of '+S.newLimit+' new cards is reached; raise it in Settings.':'')+'</p></div>')+
+     '<p class="note keys">Keys: Space shows the answer, 1–4 grade, S searches Google, Z undoes.</p></div>';
+    if(any)$('rgo').focus();return}
+  // study
   RV.id=pickCard();RV.show=false;
-  if(RV.id==null){const nx=[...stars].map(id=>S.srs[id]).filter(Boolean).map(c=>c.due).sort((a,b)=>a-b)[0];
-    B.innerHTML=head+'<div class="rv"><div class="front">'+(stars.size?'Congratulations! You have finished your starred cards for now.':'No starred facts yet.')+'</div><p class="note">'+(stars.size?(nx?'Next card is due in '+fmt(Math.max(MIN,nx-Date.now()))+'.':'')+(S.newDone>=S.newLimit&&[...stars].some(isNew)?' Today’s limit of '+S.newLimit+' new cards is reached; change it in Settings.':''):'Tap <b>Star</b> on any fact and it becomes a flashcard here.')+'</p></div>';return}
-  const x=Q.find(q=>q[8]===RV.id),st=stemHtml(x),cs=S.srs[RV.id];
+  if(RV.id==null){RV.scr='over';RV.undo=null;return drawR()}
+  const x=BYID.get(RV.id),st=stemHtml(x),cs=S.srs[RV.id],c=counts(RV.ch);
   const back=st.fill?'':(x[5]?'<div class="a">'+(x[2].match(/all/i)?'All of these:':'Both:')+'</div><ul>'+x[5].map(o=>'<li>'+o+'</li>').join('')+'</ul>':'<div class="a">'+x[2]+'</div>');
-  B.innerHTML=head+'<div class="rv" id="rv"><div class="meta">'+esc(CH[x[0]])+(cs?'':' · new')+(doubt.has(RV.id)?' · <span style="color:#d1453b">doubtful</span>':'')+'</div><div class="front">'+st.s+'</div><div class="back">'+back+
-   '<div class="rtools"><button class="act" id="rg">'+IC.v+'Google</button><button class="act" id="rs">'+IC.s+'Unstar</button></div></div></div>'+
-   '<button class="tg q showb" id="rshow">Show answer</button><div class="grades" id="rgr" hidden>'+
-   [1,2,3,4].map(g=>'<button class="g'+g+'" data-g="'+g+'"><small>'+lab(nextState(cs,g))+'</small>'+['Again','Hard','Good','Easy'][g-1]+'</button>').join('')+'</div>';
+  B.innerHTML=bar(deckName(RV.ch),(RV.undo?'<button class="act" id="ru">Undo</button>':''))+
+   '<div class="rbody"><div class="rv" id="rv"><div class="meta">'+cnum(c)+'<span>'+esc(CH[x[0]])+(cs?'':' · new')+(doubt.has(RV.id)?' · <em>doubtful</em>':'')+'</span></div><div class="front">'+st.s+'</div><div class="back">'+back+
+   '<div class="rtools"><button class="act" id="rg">'+IC.v+'Google</button><button class="act" id="rs">'+IC.s+'Unstar</button></div></div></div></div>'+
+   '<footer class="rfoot"><button class="tg q showb" id="rshow">Show answer</button><div class="grades" id="rgr" hidden>'+
+   [1,2,3,4].map(g=>'<button class="g'+g+'" data-g="'+g+'"><small>'+lab(nextState(cs,g))+'</small>'+['Again','Hard','Good','Easy'][g-1]+'</button>').join('')+'</div></footer>';
   $('rshow').focus()}
-function reveal(){if(!RV||RV.show||RV.id==null)return;RV.show=true;$('rv').classList.add('show');$('rshow').hidden=true;$('rgr').hidden=false}
-function grade(g){if(!RV||!RV.show)return;const id=RV.id,was=S.srs[id];
+function reveal(){if(!RV||RV.scr!=='study'||RV.show||RV.id==null)return;RV.show=true;$('rv').classList.add('show');$('rshow').hidden=true;$('rgr').hidden=false}
+function grade(g){if(!RV||RV.scr!=='study'||!RV.show)return;const id=RV.id,was=S.srs[id];
   RV.undo={id,was,newDone:S.newDone};if(!was)S.newDone++;
   S.srs[id]=nextState(was,g);RV.cnt++;save();drawR()}
+function undo(){const u=RV&&RV.undo;if(!u)return;u.was?S.srs[u.id]=u.was:delete S.srs[u.id];S.newDone=u.newDone;RV.undo=null;save();RV.scr='study';drawR()}
 $('rbox').addEventListener('click',e=>{
   if(!RV)return;const t=e.target;
-  if(t.closest('#rx'))return closeR();
-  if(t.closest('#ru')){const u=RV.undo;if(u){u.was?S.srs[u.id]=u.was:delete S.srs[u.id];S.newDone=u.newDone;RV.undo=null;save();drawR()}return}
+  if(t.closest('#rbk'))return goBack();
+  if(t.closest('#rset')){openS();return}
+  const dk=t.closest('.deck');if(dk){RV.ch=+dk.dataset.ch;RV.scr='over';return drawR()}
+  if(t.closest('#rgo')){RV.scr='study';RV.cnt=0;return drawR()}
+  if(t.closest('#ru'))return undo();
   if(t.closest('#rshow'))return reveal();
-  if(t.closest('#rg'))return google(Q.find(q=>q[8]===RV.id));
-  if(t.closest('#rs')){stars.delete(RV.id);save();renderStats();RV.undo=null;drawR();return}
+  if(t.closest('#rg'))return google(BYID.get(RV.id));
+  if(t.closest('#rs')){stars.delete(RV.id);save();RV.undo=null;drawR();return}
   const b=t.closest('[data-g]');if(b)return grade(+b.dataset.g);
   if(t.closest('.rv')&&!RV.show)reveal();
 });
-$('rdlg').addEventListener('click',e=>{if(e.target.id==='rdlg')closeR()});
-document.addEventListener('keydown',e=>{if(!RV||e.target.tagName==='INPUT')return;
-  if(e.key==='Escape')return closeR();
+document.addEventListener('keydown',e=>{if(!RV||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||$('ss').classList.contains('open'))return;
+  if(e.key==='Escape'){e.stopImmediatePropagation();return goBack()}
+  if(RV.scr==='over'&&(e.key===' '||e.key==='Enter')&&$('rgo')){e.preventDefault();return $('rgo').click()}
+  if(RV.scr!=='study')return;
   if((e.key===' '||e.key==='Enter')&&!RV.show){e.preventDefault();return reveal()}
   if(e.key===' '||e.key==='Enter'){e.preventDefault();return grade(3)}
   if(/^[1-4]$/.test(e.key))grade(+e.key);
-  if(e.key==='s'||e.key==='/')RV.id!=null&&google(Q.find(q=>q[8]===RV.id));
-  if(e.key==='z'&&RV.undo)$('ru').click();
+  if(e.key==='s'||e.key==='/')RV.id!=null&&google(BYID.get(RV.id));
+  if(e.key==='z')undo();
 });
 $('revB').addEventListener('click',openR);
 
