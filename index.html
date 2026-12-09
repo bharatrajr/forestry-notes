@@ -231,6 +231,7 @@ a.tg{text-decoration:none;color:var(--ink)}
 .rcount{display:flex;gap:12px;font-size:14px;font-weight:700}
 .rcount .n{color:#3b7fd1}.rcount .l{color:#d1453b}.rcount .d{color:var(--leaf)}
 .act.on.d{background:color-mix(in srgb,#d1453b 14%,var(--bg));border-color:#d1453b}
+#rbox [hidden]{display:none!important}
 .rtools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .tg .badge{display:inline-block;min-width:1.5em;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--leaf);color:#fff;font-size:12px;line-height:1.6}
 </style>
@@ -433,7 +434,8 @@ $('quizB').addEventListener('click',startQuiz);
 const ansTxt=x=>plain(x[5]?x[5].join(', '):x[2]);
 const qTxt=x=>plain(x[1]).replace(/_{2,}|…+|\.{4,}/g,' ').replace(/\s+/g,' ').trim();
 function google(x){
-  const q=qTxt(x).replace(/[:?]$/,'')+' '+ansTxt(x);
+  const bl=/_{2,}|…+|\.{4,}/;
+  const q=bl.test(x[1])&&!x[5]?plain(x[1]).replace(bl,ansTxt(x)).replace(/\s+/g,' ').trim():qTxt(x).replace(/[:?]$/,'')+' '+ansTxt(x);
   try{navigator.clipboard.writeText(q)}catch(e){}
   window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener');
 }
