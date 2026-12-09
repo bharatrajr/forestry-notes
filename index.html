@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forestry MCQ Notes</title>
+<meta name="claude:search" content="Study notes for forestry exam preparation, built from a bank of about 3,900 multiple-choice questions turned into one-line facts grouped into 18 chapters such as silviculture, mensuration and forest ecology. Read facts, hide answers to test recall, star and tick facts as learned, search, filter by fact type and take quick quizzes. Looks like a field notebook under a forest canopy where each tree grows greener as its chapter is learned.">
+<meta name="theme-color" content="#0f3b2c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Forestry Notes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: calm, clear, encouraging
+   IDEA a forester's field notebook: one fact per ruled line, chapters as stands of trees
+   PICTURE "your forest": 18 trees, one per chapter, height = facts, canopy fills green as you mark facts learned
+   COLOUR deep forest green ground for the head, white paper, leaf green working colour, marigold accent for answers
+   TYPE Literata display + Figtree text
+   LAYOUT title + stats over full-width forest band; sticky tool bar; chapter chips; single reading column of fact cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1512);--ink:light-dark(#14201a,#e6efe9);--mute:light-dark(#5b6b62,#9db1a5);--deep:light-dark(#0f3b2c,#0a2a1f);--leaf:light-dark(#2f8f4e,#5fc382);--pale:light-dark(#e6f2ea,#17281f);--line:light-dark(#dfe7e2,#22332a);--acc:light-dark(#f2b705,#f5c842);--accbg:light-dark(#fff6d6,#2e2710);--card:light-dark(#ffffff,#111c17);--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Literata,Georgia,serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1000px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.head{background:var(--deep);color:#eef6f0;padding-bottom:0}
+.head h1{font-size:clamp(32px,5vw,50px);color:#fff}
+.sub{color:#bfd6c8;margin:10px 0 0;max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px}
+.stat b{display:block;font:700 clamp(24px,3.4vw,32px)/1 Literata,Georgia,serif;color:#fff;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:#bfd6c8}
+.forest{position:relative;height:clamp(150px,22vw,220px);margin-top:18px}
+.forest svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.forest .tr{cursor:pointer}
+.forest .tr:focus{outline:none}
+.forest .tr:focus-visible .cn,.forest .tr.on .cn{stroke:var(--acc);stroke-width:3}
+.cap{font-size:13px;color:#bfd6c8;padding:8px 0 14px}
+</style>
+<header class="band head">
+ <div class="wrap">
+  <h1>Forestry, one fact at a time</h1>
+  <p class="sub">Your forestry MCQ bank (TSPSC ACF) rewritten as short facts you can read like notes. Each tree below is a chapter: the taller it is, the more facts; it turns green as you tick facts learned.</p>
+  <div class="stats" id="stats"></div>
+  <div class="forest" id="forest" aria-label="Chapters as trees"><svg id="fsvg" role="img"></svg></div>
+  <div class="cap">Tap a tree to open its chapter.</div>
+ </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);min-height:44px}
+.search:focus-within{border-color:var(--leaf)}
+.search input{border:0;outline:0;background:none;font-size:16px;flex:1;min-height:42px}
+.tg{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap}
+.tg[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.tg:focus-visible,.chip:focus-visible,.act:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){.tools{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.tools::-webkit-scrollbar{display:none}.tg,.fsz{flex:none}.search{flex-basis:100%}.act{padding:0 9px;font-size:13.5px}.tagl{display:none}}
+.tg.q{background:var(--acc);border-color:var(--acc);color:#1d1600}
+.fsz{display:inline-flex}
+.fsz .tg{padding:0 12px}
+.fsz .tg:first-child{border-radius:12px 0 0 12px}.fsz .tg:last-child{border-radius:0 12px 12px 0;border-left:0}
+</style>
+<div class="bar">
+ <div class="wrap">
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search facts, e.g. teak, rotation, 1952" autocomplete="off"></label>
+  <div class="tools">
+  <button class="tg" id="recall" aria-pressed="false" title="Hide answers so you can test yourself">Hide answers</button>
+  <button class="tg" id="hideL" aria-pressed="false">Skip learned</button>
+  <button class="tg" id="starO" aria-pressed="false">Starred</button>
+  <button class="tg" id="flagO" aria-pressed="false">Doubtful</button>
+  <button class="tg" id="shuf" aria-pressed="false">Shuffle</button>
+  <span class="fsz"><button class="tg" id="fm" aria-label="Smaller text">A−</button><button class="tg" id="fp" aria-label="Larger text">A+</button></span>
+  <button class="tg q" id="quizB">Quick quiz</button>
+  <button class="tg" id="setB">Settings</button>
+  </div>
+ </div>
+</div>
+
+<style>
+.nav{padding-top:18px;padding-bottom:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.chip small{font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.chip[aria-pressed=true] small{color:#bfd6c8}
+.chip.t[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);color:var(--ink)}
+.chip.t[aria-pressed=true] small{color:var(--mute)}
+.lab{font-size:13px;color:var(--mute);margin:6px 0 6px;font-weight:600}
+</style>
+<nav class="band nav" aria-label="Chapters and filters">
+ <div class="wrap">
+  <div class="lab">Chapters</div>
+  <div class="chips" id="chips"></div>
+  <div class="lab">Fact type</div>
+  <div class="chips" id="tags"></div>
+ </div>
+</nav>
+
+<style>
+.list{padding-top:14px}
+.chead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:end;margin-bottom:16px}
+.chead h2{font-size:clamp(26px,4vw,38px)}
+.chead .meta{color:var(--mute);font-size:15px;grid-column:1/-1}
+.prog{grid-column:1/-1;height:10px;border-radius:99px;background:var(--pale);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--leaf);border-radius:99px;transition:width .4s}
+.cards{list-style:none;margin:0;padding:0;counter-reset:none}
+.c{position:relative;display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:4px 10px;padding:16px 0;border-bottom:1px solid var(--line);font-size:var(--fs)}
+.c .n{font:600 14px/1.9 Figtree,sans-serif;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.c.ok .n{color:var(--leaf)}
+.st{line-height:1.5}
+.ans{margin-top:8px;padding:8px 12px;background:var(--accbg);border-left:4px solid var(--acc);border-radius:4px 10px 10px 4px;font-weight:700;cursor:default}
+.ans ul{margin:4px 0 0;padding-left:1.2em;font-weight:600}
+.blank{background:var(--accbg);box-shadow:inset 0 -3px 0 var(--acc);padding:0 4px;border-radius:3px;font-weight:700}
+.recall .ans,.recall .blank{color:transparent;cursor:pointer;user-select:none}
+.recall .ans *,.recall .blank *{color:transparent}
+.recall .ans::after{content:"Tap to reveal";position:absolute;color:var(--mute);font-weight:600;font-size:14px;left:12px;top:8px}
+.recall .ans{position:relative}
+.recall .ans.shown,.recall .blank.shown,.recall .ans.shown *,.recall .blank.shown *{color:inherit}
+.recall .ans.shown::after{content:none}
+.recall .blank:not(.shown){background:var(--pale);box-shadow:inset 0 -3px 0 var(--mute)}
+.recall .ans:not(.shown){background:var(--pale);border-left-color:var(--mute)}
+.opts{display:none;margin:10px 0 0;padding:0;list-style:none;display:none;font-size:15px}
+.opts.open{display:grid;gap:4px}
+.opts li{padding:4px 10px;border-radius:8px;color:var(--mute)}
+.opts li.r{color:var(--ink);background:var(--pale);font-weight:600}
+.opts li b{display:inline-block;width:1.6em}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.act{min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.act{white-space:nowrap}.act svg{width:16px;height:16px;flex:none}
+.act.on.s{background:var(--accbg);border-color:var(--acc)}
+.act.on.l{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.tagl{font-size:12.5px;color:var(--mute);margin-left:auto;align-self:center}
+mark{background:color-mix(in srgb,var(--acc) 45%,transparent);color:inherit;border-radius:2px}
+.more{display:block;margin:22px auto 8px;min-height:48px;padding:0 26px;border-radius:12px;border:0;background:var(--deep);color:#fff;font-weight:700;cursor:pointer}
+.empty{padding:40px 0;color:var(--mute);text-align:center}
+.foot{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){.c{grid-template-columns:2em minmax(0,1fr)}.tg{padding:0 11px;font-size:14px}html{scroll-padding-top:200px}}
+</style>
+<main class="band list">
+ <div class="wrap">
+  <div class="chead" id="chead"></div>
+  <ol class="cards" id="cards"></ol>
+  <button class="more" id="more" hidden>Show more</button>
+ </div>
+</main>
+
+<style>
+.dlg{position:fixed;inset:0;z-index:20;background:rgba(6,20,14,.6);display:none;align-items:center;justify-content:center;padding:16px}
+.dlg.open{display:flex}
+.box{background:var(--bg);border-radius:18px;max-width:620px;width:100%;max-height:92vh;overflow:auto;padding:22px clamp(16px,4vw,30px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mute);font-size:14px;font-weight:600}
+.qbar{height:6px;background:var(--pale);border-radius:99px;margin:10px 0 18px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--leaf);transition:width .3s}
+.qq{font-size:19px;font-weight:600;line-height:1.45;margin-bottom:16px}
+.qo{display:grid;gap:8px}
+.qo button{text-align:left;min-height:50px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:16px;display:flex;gap:10px}
+.qo button b{color:var(--mute)}
+.qo button.r{border-color:var(--leaf);background:var(--pale)}
+.qo button.w{border-color:#d1453b;background:color-mix(in srgb,#d1453b 14%,var(--bg))}
+.qnav{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.score{font:700 clamp(44px,9vw,64px)/1 Literata,Georgia,serif;color:var(--leaf);margin:10px 0}
+.miss{margin:12px 0 0;padding-left:1.1em}.miss li{margin-bottom:8px}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-label="Quick quiz"><div class="box" id="box"></div></div>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(6,20,14,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sbox{background:var(--bg);width:100%;max-width:760px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px max(16px,3vw) calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+.sbox h3{font:700 22px/1.2 Literata,Georgia,serif;margin:0}
+.fact{margin:12px 0;padding:12px 14px;background:var(--pale);border-radius:12px;font-size:16px}
+.fact b{color:var(--leaf)}
+.vq{display:flex;gap:8px;margin:10px 0}
+.vq input{flex:1;min-height:46px;font-size:16px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+.vq input:focus{outline:none;border-color:var(--leaf)}
+.vbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+a.tg{text-decoration:none;color:var(--ink)}
+.sbox .qtop h3{color:var(--ink)}
+.g{background:#fff;color:#1f1f1f;border-color:#dadce0}
+.vt{display:flex;gap:6px;margin:16px 0 8px;border-bottom:1px solid var(--line)}
+.vt button{border:0;background:none;padding:10px 12px;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;cursor:pointer;min-height:44px}
+.vt button[aria-selected=true]{color:var(--ink);border-color:var(--leaf)}
+.wr{list-style:none;margin:0;padding:0}
+.wr li{padding:12px 0;border-bottom:1px solid var(--line)}
+.wr a{font-weight:700;color:var(--leaf);text-decoration:none}
+.wr p{margin:4px 0 0;font-size:15px;color:var(--ink)}
+.wr .more{display:inline;margin:0;min-height:0;padding:0;background:none;color:var(--leaf);font-size:14px;text-decoration:underline}
+.note{color:var(--mute);font-size:14px}
+.gcse-box{min-height:120px}
+.set label{display:block;font-weight:600;margin:16px 0 6px}
+.set input{width:100%;min-height:46px;font-size:16px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+.set ol{padding-left:1.2em;color:var(--mute);font-size:15px}
+.set textarea{width:100%;min-height:90px;font:14px/1.4 ui-monospace,monospace;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.flag.on{background:color-mix(in srgb,#d1453b 14%,var(--bg));border-color:#d1453b}
+.c.dbt .st::before{content:"Doubtful · ";color:#d1453b;font-weight:700;font-size:14px}
+.load{padding:50px 0;text-align:center;color:var(--mute)}
+.load i{display:block;height:6px;max-width:320px;margin:12px auto 0;background:var(--pale);border-radius:9px;overflow:hidden}
+.load i b{display:block;height:100%;width:0;background:var(--leaf)}
+</style>
+<div class="sheet" id="vs" role="dialog" aria-modal="true" aria-label="Verify this fact"><div class="sbox">
+ <div class="qtop"><h3>Verify this fact</h3><button class="act" id="vx">Close</button></div>
+ <div class="fact" id="vfact"></div>
+ <div class="vq"><input id="vin" type="search" aria-label="Search words" autocomplete="off"></div>
+ <div class="vbtns">
+  <a class="tg g" id="vg" target="_blank" rel="noopener">Open in Google</a>
+  <a class="tg" id="vw" target="_blank" rel="noopener">Open in Wikipedia</a>
+  <button class="tg flag" id="vf">Mark doubtful</button>
+ </div>
+ <div class="vt" role="tablist"><button role="tab" id="tg1" aria-selected="true">Google</button><button role="tab" id="tg2" aria-selected="false">Wikipedia</button></div>
+ <div id="vpg"><div class="gcse-box" id="gbox"></div></div>
+ <div id="vpw" hidden><ul class="wr" id="wres"></ul></div>
+</div></div>
+
+<div class="sheet" id="ss" role="dialog" aria-modal="true" aria-label="Settings"><div class="sbox set">
+ <div class="qtop"><h3>Settings</h3><button class="act" id="sx">Close</button></div>
+ <label for="cx">Google Programmable Search Engine ID</label>
+ <input id="cx" placeholder="e.g. 0123456789abcdef0:xyz" autocomplete="off">
+ <ol>
+  <li>Open <a href="https://programmablesearchengine.google.com/controlpanel/create" target="_blank" rel="noopener">programmablesearchengine.google.com</a> and create a search engine.</li>
+  <li>Choose <b>Search the entire web</b>, then copy its <b>Search engine ID</b>.</li>
+  <li>Paste it above. Google results then show inside the Verify panel. Without it, the Google tab gives you a one-tap link instead.</li>
+ </ol>
+ <label for="bk">Back up your progress (ticks, stars, doubtful marks)</label>
+ <textarea id="bk" spellcheck="false"></textarea>
+ <div class="vbtns" style="margin-top:8px"><button class="tg" id="bkc">Copy backup</button><button class="tg" id="bkr">Restore from box</button></div>
+ <p class="note" id="bkn">To move progress to another device, copy here and paste into the same box there.</p>
+</div></div>
+
+<footer class="band foot"><div class="wrap">Built from your MCQ backup of 9 Dec 2026: 3,968 questions, with 113 exact repeats merged. Answers are as given in the source book; a few look doubtful, so tap Verify on anything that surprises you. Your ticks, stars and settings are kept in this browser only.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+$('cards').innerHTML='<div class="load">Loading 3,855 facts<i><b id="lb"></b></i></div>';
+(async()=>{
+ const r=await fetch('data.json');const tot=+r.headers.get('content-length')||680000;
+ const rd=r.body.getReader();let got=0,parts=[];
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;const lb=$('lb');if(lb)lb.style.width=Math.min(100,got*100/tot)+'%'}
+ const D=JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+ boot(D);
+})().catch(e=>{$('cards').innerHTML='<div class="load">Could not load the facts. Check your connection and reload.</div>'});
+function boot(D){
+const CH=D.ch, Q=D.q;
+const TAGS=[['d','Definitions'],['y','Numbers & years'],['p','People & firsts'],['m','"All / both" answers'],['n','NOT / odd one out']];
+const KEY='forestryNotes.v1';
+let S={ch:0,q:'',tag:'',recall:false,hideL:false,starO:false,flagO:false,shuf:false,fs:17,learned:[],stars:null,doubt:[],cx:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const learned=new Set(S.learned);
+const stars=new Set(S.stars||Q.filter(x=>x[7]).map(x=>x[8]));
+const doubt=new Set(S.doubt||[]);
+const save=()=>{S.learned=[...learned];S.stars=[...stars];S.doubt=[...doubt];try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const chCount=CH.map((_,i)=>Q.filter(x=>x[0]===i).length);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=s=>s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let order=null,shown=50;
+
+function hl(h){ // highlight search words in html text nodes only
+  const t=S.q.trim();if(t.length<2)return h;
+  const re=new RegExp('('+t.split(/\s+/).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
+  return h.replace(/(^|>)([^<]+)/g,(m,a,b)=>a+b.replace(re,'<mark>$1</mark>'));
+}
+function stemHtml(x){
+  const ans=x[5]?x[5].join(', '):x[2];
+  const bl=/_{2,}|…{1,}|\.{4,}/;
+  if(bl.test(x[1])&&!x[5]) return {s:x[1].replace(bl,'<span class="blank">'+ans+'</span>'),fill:true};
+  return {s:x[1],fill:false};
+}
+function filtered(){
+  const t=S.q.trim().toLowerCase();
+  let r=Q.filter(x=>(t?true:x[0]===S.ch));
+  if(t){const ws=t.split(/\s+/);r=r.filter(x=>{const h=(plain(x[1])+' '+plain(x[3].join(' '))+' '+CH[x[0]]).toLowerCase();return ws.every(w=>h.includes(w))})}
+  if(S.tag)r=r.filter(x=>x[6].includes(S.tag));
+  if(S.starO)r=r.filter(x=>stars.has(x[8]));
+  if(S.flagO)r=r.filter(x=>doubt.has(x[8]));
+  if(S.hideL)r=r.filter(x=>!learned.has(x[8]));
+  if(S.shuf){seed=7;r=r.map(x=>[rnd(),x]).sort((a,b)=>a[0]-b[0]).map(a=>a[1])}
+  return r;
+}
+const IC={v:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11l2 2 4-4"/></svg>',s:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>',l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m4 12.5 5 5L20 6.5"/></svg>',o:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 6h16M4 12h16M4 18h10"/></svg>'};
+function card(x,i){
+  const st=stemHtml(x),id=x[8],ok=learned.has(id),sr=stars.has(id);
+  const ans=st.fill?'':(x[5]?'<div class="ans">'+(x[2].match(/all/i)?'All of these:':'Both:')+'<ul>'+x[5].map(o=>'<li>'+hl(o)+'</li>').join('')+'</ul></div>':'<div class="ans">'+hl(x[2])+'</div>');
+  const tg=TAGS.filter(t=>x[6].includes(t[0])).map(t=>t[1])[0]||'';
+  return '<li class="c'+(ok?' ok':'')+(doubt.has(id)?' dbt':'')+'" data-id="'+id+'"><span class="n">'+(i+1)+'</span><div><div class="st">'+hl(st.s)+'</div>'+ans+
+   '<ol class="opts">'+x[3].map((o,k)=>'<li class="'+(k===x[4]?'r':'')+'"><b>'+'ABCD'[k]+'</b>'+o+'</li>').join('')+'</ol>'+
+   '<div class="acts"><button class="act l'+(ok?' on':'')+'" data-a="l" aria-pressed="'+ok+'">'+IC.l+(ok?'Learned':'Got it')+'</button><button class="act s'+(sr?' on':'')+'" data-a="s" aria-pressed="'+sr+'">'+IC.s+(sr?'Starred':'Star')+'</button><button class="act" data-a="o">'+IC.o+'Options</button><button class="act" data-a="v">'+IC.v+'Verify</button>'+(S.q?'<span class="tagl">'+esc(CH[x[0]])+'</span>':tg?'<span class="tagl">'+esc(tg)+'</span>':'')+'</div></div></li>';
+}
+function renderList(reset){
+  if(reset){order=filtered();shown=50}
+  const L=$('cards');
+  L.innerHTML=order.slice(0,shown).map(card).join('')||'<div class="empty">No facts match. Try another word or clear a filter.</div>';
+  L.classList.toggle('recall',S.recall);
+  $('more').hidden=shown>=order.length;
+  $('more').textContent='Show '+Math.min(50,order.length-shown)+' more ('+(order.length-shown)+' left)';
+  renderHead();
+}
+function renderHead(){
+  const t=S.q.trim();
+  const pool=t?order:Q.filter(x=>x[0]===S.ch);
+  const done=pool.filter(x=>learned.has(x[8])).length;
+  const pct=pool.length?Math.round(done*100/pool.length):0;
+  $('chead').innerHTML='<h2>'+(t?'Search: “'+esc(t)+'”':esc(CH[S.ch]))+'</h2><div class="meta">'+order.length+' fact'+(order.length===1?'':'s')+' shown · '+done+' of '+pool.length+' learned ('+pct+'%)</div><div class="prog"><i style="width:'+pct+'%"></i></div>';
+}
+function renderChips(){
+  $('chips').innerHTML=CH.map((c,i)=>{const d=Q.filter(x=>x[0]===i&&learned.has(x[8])).length;return '<button class="chip" data-c="'+i+'" aria-pressed="'+(!S.q&&S.ch===i)+'">'+esc(c)+'<small>'+d+'/'+chCount[i]+'</small></button>'}).join('');
+  $('tags').innerHTML=[['','All facts']].concat(TAGS).map(t=>'<button class="chip t" data-t="'+t[0]+'" aria-pressed="'+(S.tag===t[0])+'">'+esc(t[1])+'</button>').join('');
+}
+function renderStats(){
+  const l=learned.size;
+  $('stats').innerHTML=[[Q.length.toLocaleString('en-IN'),'facts'],[CH.length,'chapters'],[l.toLocaleString('en-IN'),'learned ('+Math.round(l*100/Q.length)+'%)'],[stars.size,'starred']].map(s=>'<div class="stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join('');
+}
+const fs=$('fsvg');
+function drawForest(){
+  const W=fs.clientWidth,H=fs.clientHeight;if(!W)return;
+  const n=CH.length,w=W/n,mx=Math.max(...chCount);
+  let g='<defs>';
+  CH.forEach((_,i)=>{const h=(0.35+0.65*Math.sqrt(chCount[i]/mx))*(H-14),cx=w*i+w/2,r=Math.min(w*0.46,h*0.32),top=H-8-h;
+    g+='<clipPath id="cp'+i+'"><ellipse cx="'+cx+'" cy="'+(top+r*1.25)+'" rx="'+r+'" ry="'+r*1.25+'"/><ellipse cx="'+cx+'" cy="'+(top+r*2.35)+'" rx="'+r*1.15+'" ry="'+r*1.05+'"/></clipPath>'});
+  g+='</defs><rect x="0" y="'+(H-10)+'" width="'+W+'" height="10" fill="#0a2a1f"/>';
+  CH.forEach((c,i)=>{const h=(0.35+0.65*Math.sqrt(chCount[i]/mx))*(H-14),cx=w*i+w/2,r=Math.min(w*0.46,h*0.32),top=H-8-h,ch=r*3.4;
+    const p=Q.filter(x=>x[0]===i&&learned.has(x[8])).length/chCount[i];
+    g+='<g class="tr'+(!S.q&&S.ch===i?' on':'')+'" data-c="'+i+'" tabindex="0" role="button" aria-label="'+esc(c)+'"><title>'+esc(c)+' · '+chCount[i]+' facts · '+Math.round(p*100)+'% learned</title>'+
+    '<rect x="'+(cx-Math.max(2,r*0.14))+'" y="'+(top+ch*0.6)+'" width="'+Math.max(4,r*0.28)+'" height="'+(H-8-top-ch*0.6)+'" fill="#6b4a2f"/>'+
+    '<g clip-path="url(#cp'+i+')"><rect x="'+(cx-r*1.3)+'" y="'+top+'" width="'+r*2.6+'" height="'+ch+'" fill="#2a5a45"/><rect x="'+(cx-r*1.3)+'" y="'+(top+ch*(1-p))+'" width="'+r*2.6+'" height="'+ch*p+'" fill="#5fc382"/><rect x="'+cx+'" y="'+top+'" width="'+r*1.3+'" height="'+ch+'" fill="#000" opacity=".12"/></g>'+
+    '<g class="cn" fill="none"><ellipse cx="'+cx+'" cy="'+(top+r*1.25)+'" rx="'+r+'" ry="'+r*1.25+'" stroke="none"/></g></g>'});
+  fs.innerHTML=g;
+}
+const ro=new ResizeObserver(drawForest);ro.observe(fs);
+function all(reset){renderChips();renderStats();drawForest();renderList(reset)}
+function setTg(){[['recall','recall'],['hideL','hideL'],['starO','starO'],['flagO','flagO'],['shuf','shuf']].forEach(([id,k])=>$(id).setAttribute('aria-pressed',S[k]));document.documentElement.style.setProperty('--fs',S.fs+'px')}
+function goCh(i){S.ch=i;S.q='';$('q').value='';save();all(true);document.querySelector('.nav').scrollIntoView({behavior:'smooth'})}
+
+$('forest').addEventListener('click',e=>{const t=e.target.closest('.tr');if(t)goCh(+t.dataset.c)});
+$('forest').addEventListener('keydown',e=>{const t=e.target.closest('.tr');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goCh(+t.dataset.c)}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){S.ch=+b.dataset.c;S.q='';$('q').value='';save();all(true)}});
+$('tags').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){S.tag=b.dataset.t;save();renderChips();renderList(true)}});
+let tm;$('q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{S.q=e.target.value;renderChips();drawForest();renderList(true)},180)});
+['recall','hideL','starO','flagO','shuf'].forEach(k=>$(k).addEventListener('click',()=>{S[k]=!S[k];save();setTg();renderList(true)}));
+$('fm').addEventListener('click',()=>{S.fs=Math.max(14,S.fs-1);save();setTg()});
+$('fp').addEventListener('click',()=>{S.fs=Math.min(24,S.fs+1);save();setTg()});
+$('more').addEventListener('click',()=>{shown+=50;renderList(false)});
+$('cards').addEventListener('click',e=>{
+  const c=e.target.closest('.c');if(!c)return;const id=+c.dataset.id;
+  const rv=e.target.closest('.ans,.blank');if(rv&&S.recall){rv.classList.toggle('shown');return}
+  const b=e.target.closest('.act');if(!b)return;
+  if(b.dataset.a==='o'){c.querySelector('.opts').classList.toggle('open');return}
+  if(b.dataset.a==='v'){openV(Q.find(x=>x[8]===id));return}
+  const set=b.dataset.a==='l'?learned:stars;set.has(id)?set.delete(id):set.add(id);save();
+  const on=set.has(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+  b.lastChild.textContent=b.dataset.a==='l'?(on?'Learned':'Got it'):(on?'Starred':'Star');
+  if(b.dataset.a==='l'){c.classList.toggle('ok',on);renderHead();renderChips();drawForest()}
+  renderStats();
+});
+
+// quiz
+let QZ=null;
+function startQuiz(){
+  let pool=order&&order.length?order.slice():Q.filter(x=>x[0]===S.ch);
+  seed=(Date.now()%2147483646)+1;pool=pool.map(x=>[rnd(),x]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).slice(0,10);
+  if(!pool.length)return;QZ={p:pool,i:0,sc:0,miss:[],ans:false};$('dlg').classList.add('open');drawQ();
+}
+function drawQ(){
+  const z=QZ,B=$('box');
+  if(z.i>=z.p.length){
+    B.innerHTML='<div class="qtop"><span>Quiz finished</span><button class="act" id="qx">Close</button></div><div class="score">'+z.sc+' / '+z.p.length+'</div><p>'+(z.sc===z.p.length?'Perfect round. Those facts are yours.':z.miss.length+' to look at again:')+'</p><ol class="miss">'+z.miss.map(x=>'<li>'+x[1]+' <b>'+(x[5]?x[5].join(', '):x[2])+'</b></li>').join('')+'</ol><div class="qnav">'+(z.miss.length?'<button class="tg" id="qs">Star the ones I missed</button>':'')+'<button class="tg q" id="qa">Another 10</button></div>';return}
+  const x=z.p[z.i];
+  B.innerHTML='<div class="qtop"><span>Question '+(z.i+1)+' of '+z.p.length+' · '+esc(CH[x[0]])+'</span><button class="act" id="qx">Close</button></div><div class="qbar"><i style="width:'+(z.i*100/z.p.length)+'%"></i></div><div class="qq">'+x[1]+'</div><div class="qo">'+x[3].map((o,k)=>'<button data-k="'+k+'"><b>'+'ABCD'[k]+'</b><span>'+o+'</span></button>').join('')+'</div><div class="qnav"><button class="tg q" id="qn" hidden>Next</button></div>';
+  z.ans=false;
+}
+$('box').addEventListener('click',e=>{
+  const z=QZ;if(!z)return;
+  if(e.target.closest('#qx')){$('dlg').classList.remove('open');QZ=null;return}
+  if(e.target.closest('#qa')){startQuiz();return}
+  if(e.target.closest('#qs')){z.miss.forEach(x=>stars.add(x[8]));save();renderStats();renderList(false);e.target.closest('#qs').textContent='Starred';return}
+  if(e.target.closest('#qn')){z.i++;drawQ();return}
+  const b=e.target.closest('.qo button');if(!b||z.ans)return;z.ans=true;
+  const x=z.p[z.i],k=+b.dataset.k;
+  b.parentNode.children[x[4]].classList.add('r');
+  if(k===x[4])z.sc++;else{b.classList.add('w');z.miss.push(x)}
+  $('qn').hidden=false;$('qn').focus();
+});
+$('dlg').addEventListener('click',e=>{if(e.target.id==='dlg'){$('dlg').classList.remove('open');QZ=null}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&QZ){$('dlg').classList.remove('open');QZ=null}});
+$('quizB').addEventListener('click',startQuiz);
+
+// verify
+let VX=null,gReady=false,wT;
+const ansTxt=x=>plain(x[5]?x[5].join(', '):x[2]);
+const qTxt=x=>plain(x[1]).replace(/_{2,}|…+|\.{4,}/g,' ').replace(/\s+/g,' ').trim();
+function links(){const v=$('vin').value;$('vg').href='https://www.google.com/search?q='+encodeURIComponent(v);$('vw').href='https://en.wikipedia.org/w/index.php?search='+encodeURIComponent(v)}
+function openV(x){VX=x;$('vfact').innerHTML=x[1]+' <b>→ '+(x[5]?x[5].join(', '):x[2])+'</b>';
+ $('vin').value=qTxt(x).replace(/[:?]$/,'')+' '+ansTxt(x);links();setFlag();$('vs').classList.add('open');tab(S.cx?1:2);}
+function setFlag(){const on=doubt.has(VX[8]);$('vf').classList.toggle('on',on);$('vf').textContent=on?'Marked doubtful':'Mark doubtful'}
+function tab(n){$('tg1').setAttribute('aria-selected',n===1);$('tg2').setAttribute('aria-selected',n===2);$('vpg').hidden=n!==1;$('vpw').hidden=n!==2;n===1?gRun():wRun()}
+function gRun(){const box=$('gbox');
+ if(!S.cx){box.innerHTML='<p class="note">To see Google results right here, add your free Google search engine ID in Settings. For now, use <b>Open in Google</b> above.</p><button class="tg" id="g2s">Open Settings</button>';return}
+ if(!gReady){box.innerHTML='<p class="note">Loading Google…</p>';
+  window.__gcse={parsetags:'explicit',callback:()=>{gReady=true;gRun()}};
+  const s=document.createElement('script');s.src='https://cse.google.com/cse.js?cx='+encodeURIComponent(S.cx);s.onerror=()=>{box.innerHTML='<p class="note">Google search could not load (offline, or the ID is wrong).</p>'};document.head.appendChild(s);return}
+ box.innerHTML='<div id="gres"></div>';
+ const el=google.search.cse.element;
+ el.render({div:'gres',tag:'searchresults-only',gname:'fv',attributes:{enableHistory:false,linkTarget:'_blank'}});
+ el.getElement('fv').execute($('vin').value);
+}
+async function wRun(){const ul=$('wres'),q=$('vin').value;
+ if(!navigator.onLine){ul.innerHTML='<li class="note">You are offline. Connect to check this fact.</li>';return}
+ ul.innerHTML='<li class="note">Searching Wikipedia…</li>';
+ try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=6&srsearch='+encodeURIComponent(q));const j=await r.json();
+  const h=(j.query&&j.query.search)||[];
+  if(!h.length){ul.innerHTML='<li class="note">No Wikipedia pages found. Try fewer words, e.g. just the answer.</li>';return}
+  ul.innerHTML=h.map(p=>'<li><a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(p.title.replace(/ /g,'_'))+'" target="_blank" rel="noopener">'+esc(p.title)+'</a><p>'+esc(p.snippet.replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/&#039;/g,"'"))+'… <button class="more" data-t="'+esc(p.title)+'">Read summary</button></p></li>').join('');
+ }catch(e){ul.innerHTML='<li class="note">Wikipedia did not answer. Use Open in Google above.</li>'}}
+$('wres').addEventListener('click',async e=>{const b=e.target.closest('.more');if(!b)return;const p=b.parentNode;
+ try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(b.dataset.t.replace(/ /g,'_')));const j=await r.json();p.textContent=j.extract||'No summary available.'}catch(err){b.textContent='Could not load'}});
+$('vin').addEventListener('input',()=>{links();clearTimeout(wT);wT=setTimeout(()=>tab($('tg1').getAttribute('aria-selected')==='true'?1:2),600)});
+$('vin').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(wT);tab($('tg1').getAttribute('aria-selected')==='true'?1:2)}});
+$('tg1').addEventListener('click',()=>tab(1));$('tg2').addEventListener('click',()=>tab(2));
+$('vf').addEventListener('click',()=>{const id=VX[8];doubt.has(id)?doubt.delete(id):doubt.add(id);save();setFlag();renderList(false)});
+const closeV=()=>$('vs').classList.remove('open');
+$('vx').addEventListener('click',closeV);$('vs').addEventListener('click',e=>{if(e.target.id==='vs')closeV()});
+$('gbox').addEventListener('click',e=>{if(e.target.id==='g2s'){closeV();openS()}});
+// settings
+function openS(){$('cx').value=S.cx||'';save();$('bk').value=JSON.stringify({learned:S.learned,stars:S.stars,doubt:S.doubt});$('ss').classList.add('open')}
+$('setB').addEventListener('click',openS);
+$('sx').addEventListener('click',()=>$('ss').classList.remove('open'));$('ss').addEventListener('click',e=>{if(e.target.id==='ss')$('ss').classList.remove('open')});
+$('cx').addEventListener('change',()=>{const v=$('cx').value.trim();if(v!==S.cx){S.cx=v;save();if(gReady){location.reload()}}});
+$('bkc').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('bk').value);$('bkn').textContent='Copied. Paste it into Settings on your other device.'}catch(e){$('bk').select();$('bkn').textContent='Select-all is done; copy it with your keyboard or long-press.'}});
+$('bkr').addEventListener('click',()=>{try{const o=JSON.parse($('bk').value);learned.clear();stars.clear();doubt.clear();(o.learned||[]).forEach(v=>learned.add(v));(o.stars||[]).forEach(v=>stars.add(v));(o.doubt||[]).forEach(v=>doubt.add(v));save();all(false);$('bkn').textContent='Progress restored.'}catch(e){$('bkn').textContent='That text is not a valid backup.'}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeV();$('ss').classList.remove('open')}});
+
+$('q').value=S.q||'';setTg();all(true);
+}
+}
+</script>
+</body>
+</html>
