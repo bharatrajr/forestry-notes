@@ -238,6 +238,8 @@ a.tg{text-decoration:none;color:var(--ink)}
  <textarea id="bk" spellcheck="false"></textarea>
  <div class="vbtns" style="margin-top:8px"><button class="tg" id="bkc">Copy backup</button><button class="tg" id="bkr">Restore from box</button></div>
  <p class="note" id="bkn">To move progress to another device, copy here and paste into the same box there.</p>
+ <div class="vbtns" style="margin-top:14px"><button class="tg" onclick="forestryLock()">Lock this device</button></div>
+ <p class="note">Forgets the saved passphrase here. Your ticks and stars stay.</p>
 </div></div>
 
 <footer class="band foot"><div class="wrap">Built from your MCQ backup of 9 Dec 2026: 3,968 questions, with 113 exact repeats merged. Answers are as given in the source book; a few look doubtful, so tap Verify on anything that surprises you. Your ticks, stars and settings are kept in this browser only.</div></footer>
@@ -247,12 +249,33 @@ a.tg{text-decoration:none;color:var(--ink)}
 const $=id=>document.getElementById(id);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 $('cards').innerHTML='<div class="load">Loading 3,855 facts<i><b id="lb"></b></i></div>';
+// The facts are stored encrypted (data.enc: 16-byte salt, 12-byte IV, AES-GCM of gzipped JSON).
+// The key is derived from your passphrase and, if you choose, kept on this device in IndexedDB
+// as a non-exportable key, so the passphrase itself is never stored.
+const ITER=600000;
+const kdb=()=>new Promise((res,rej)=>{const o=indexedDB.open('forestryNotesKey',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onsuccess=()=>res(o.result);o.onerror=()=>rej(o.error)});
+const kget=async()=>{try{const db=await kdb();return await new Promise(r=>{const q=db.transaction('k').objectStore('k').get('key');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}catch(e){return null}};
+const kput=async v=>{try{const db=await kdb();await new Promise(r=>{const t=db.transaction('k','readwrite');v?t.objectStore('k').put(v,'key'):t.objectStore('k').delete('key');t.oncomplete=t.onerror=r})}catch(e){}};
+window.forestryLock=async()=>{await kput(null);location.reload()};
+const derive=async(pass,salt)=>{const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['decrypt'])};
+const open=async(key,buf)=>{const pl=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(16,28)},key,buf.slice(28));return JSON.parse(await new Response(new Blob([pl]).stream().pipeThrough(new DecompressionStream('gzip'))).text())};
+const hex=a=>[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
+function askPass(msg){return new Promise(res=>{
+ $('cards').innerHTML='<form class="load" id="ulf" style="display:flex;flex-direction:column;gap:10px;align-items:center"><div>'+(msg||'These notes are locked. Enter your passphrase.')+'</div><input type="password" id="ulp" autocomplete="current-password" style="font:inherit;padding:8px 10px;width:min(320px,90%);border-radius:8px;border:1px solid #9aa"><label style="font-size:.9em"><input type="checkbox" id="ulr" checked> Remember on this device</label><button class="tg" type="submit">Unlock</button></form>';
+ $('ulp').focus();
+ $('ulf').onsubmit=e=>{e.preventDefault();const p=$('ulp').value;if(p){$('ulf').querySelector('button').textContent='Unlocking…';res({p,rem:$('ulr').checked})}};
+})}
 (async()=>{
- const r=await fetch('data.json');const tot=+r.headers.get('content-length')||680000;
+ const r=await fetch('data.enc');if(!r.ok)throw new Error('fetch');const tot=+r.headers.get('content-length')||460000;
  const rd=r.body.getReader();let got=0,parts=[];
  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;const lb=$('lb');if(lb)lb.style.width=Math.min(100,got*100/tot)+'%'}
- const D=JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
- boot(D);
+ const buf=new Uint8Array(await new Blob(parts).arrayBuffer()),salt=buf.slice(0,16);
+ const saved=await kget();
+ if(saved&&saved.salt===hex(salt)){try{return boot(await open(saved.key,buf))}catch(e){await kput(null)}}
+ let msg;
+ for(;;){const {p,rem}=await askPass(msg);const key=await derive(p,salt);
+  let D;try{D=await open(key,buf)}catch(e){msg='That passphrase did not work. Try again.';continue}
+  if(rem)await kput({key,salt:hex(salt)});return boot(D)}
 })().catch(e=>{$('cards').innerHTML='<div class="load">Could not load the facts. Check your connection and reload.</div>'});
 function boot(D){
 const CH=D.ch, Q=D.q;
