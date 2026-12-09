@@ -85,7 +85,8 @@ button,input{font:inherit;color:inherit}
   <button class="tg" id="flagO" aria-pressed="false">Doubtful</button>
   <button class="tg" id="shuf" aria-pressed="false">Shuffle</button>
   <span class="fsz"><button class="tg" id="fm" aria-label="Smaller text">A−</button><button class="tg" id="fp" aria-label="Larger text">A+</button></span>
-  <button class="tg q" id="quizB">Quick quiz</button>
+  <button class="tg q" id="revB" title="Review your starred facts as flashcards">Cards<span class="badge" id="revN">0</span></button>
+  <button class="tg" id="quizB">Quick quiz</button>
   <button class="tg" id="setB">Settings</button>
   </div>
  </div>
@@ -211,30 +212,35 @@ a.tg{text-decoration:none;color:var(--ink)}
 .load i{display:block;height:6px;max-width:320px;margin:12px auto 0;background:var(--pale);border-radius:9px;overflow:hidden}
 .load i b{display:block;height:100%;width:0;background:var(--leaf)}
 </style>
-<div class="sheet" id="vs" role="dialog" aria-modal="true" aria-label="Verify this fact"><div class="sbox">
- <div class="qtop"><h3>Verify this fact</h3><button class="act" id="vx">Close</button></div>
- <div class="fact" id="vfact"></div>
- <div class="vq"><input id="vin" type="search" aria-label="Search words" autocomplete="off"></div>
- <div class="vbtns">
-  <a class="tg g" id="vg" target="_blank" rel="noopener">Open in Google</a>
-  <a class="tg" id="vw" target="_blank" rel="noopener">Open in Wikipedia</a>
-  <button class="tg flag" id="vf">Mark doubtful</button>
- </div>
- <div class="vt" role="tablist"><button role="tab" id="tg1" aria-selected="true">Google</button><button role="tab" id="tg2" aria-selected="false">Wikipedia</button></div>
- <div id="vpg"><div class="gcse-box" id="gbox"></div></div>
- <div id="vpw" hidden><ul class="wr" id="wres"></ul></div>
-</div></div>
+<style>
+/* Anki-style review of starred facts */
+.rv{min-height:180px}
+.rv .front{font-size:20px;font-weight:600;line-height:1.45;margin:6px 0 4px}
+.rv .front .blank{display:inline-block;min-width:4em;border-bottom:2px solid var(--leaf);color:transparent}
+.rv.show .front .blank{color:var(--leaf)}
+.rv .back{display:none;border-top:1px solid var(--line);margin-top:14px;padding-top:14px;font-size:18px}
+.rv.show .back{display:block}
+.rv .back .a{font-weight:700;color:var(--leaf);font-size:20px}
+.rv .back ul{margin:6px 0 0;padding-left:1.2em}
+.rv .meta{color:var(--mute);font-size:13px;margin-top:4px}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.grades button{min-height:58px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font:700 16px/1.1 inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.grades button small{font-weight:500;font-size:12px;color:var(--mute)}
+.grades .g1{border-color:#d1453b}.grades .g2{border-color:#c98a1b}.grades .g3{border-color:var(--leaf)}.grades .g4{border-color:#3b7fd1}
+.showb{width:100%;min-height:58px;margin-top:18px;font-size:17px}
+.rcount{display:flex;gap:12px;font-size:14px;font-weight:700}
+.rcount .n{color:#3b7fd1}.rcount .l{color:#d1453b}.rcount .d{color:var(--leaf)}
+.act.on.d{background:color-mix(in srgb,#d1453b 14%,var(--bg));border-color:#d1453b}
+.rtools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tg .badge{display:inline-block;min-width:1.5em;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--leaf);color:#fff;font-size:12px;line-height:1.6}
+</style>
+<div class="dlg" id="rdlg" role="dialog" aria-modal="true" aria-label="Review starred cards"><div class="box" id="rbox"></div></div>
 
 <div class="sheet" id="ss" role="dialog" aria-modal="true" aria-label="Settings"><div class="sbox set">
  <div class="qtop"><h3>Settings</h3><button class="act" id="sx">Close</button></div>
- <label for="cx">Google Programmable Search Engine ID</label>
- <input id="cx" placeholder="e.g. 0123456789abcdef0:xyz" autocomplete="off">
- <ol>
-  <li>Open <a href="https://programmablesearchengine.google.com/controlpanel/create" target="_blank" rel="noopener">programmablesearchengine.google.com</a> and create a search engine.</li>
-  <li>Choose <b>Search the entire web</b>, then copy its <b>Search engine ID</b>.</li>
-  <li>Paste it above. Google results then show inside the Verify panel. Without it, the Google tab gives you a one-tap link instead.</li>
- </ol>
- <label for="bk">Back up your progress (ticks, stars, doubtful marks)</label>
+ <label for="nl">New starred cards per day</label>
+ <input id="nl" type="number" min="1" max="500" inputmode="numeric">
+ <label for="bk">Back up your progress (ticks, stars, doubtful marks, card schedule)</label>
  <textarea id="bk" spellcheck="false"></textarea>
  <div class="vbtns" style="margin-top:8px"><button class="tg" id="bkc">Copy backup</button><button class="tg" id="bkr">Restore from box</button></div>
  <p class="note" id="bkn">To move progress to another device, copy here and paste into the same box there.</p>
@@ -242,7 +248,7 @@ a.tg{text-decoration:none;color:var(--ink)}
  <p class="note">Forgets the saved passphrase here. Your ticks and stars stay.</p>
 </div></div>
 
-<footer class="band foot"><div class="wrap">Built from your MCQ backup of 9 Dec 2026: 3,968 questions, with 113 exact repeats merged. Answers are as given in the source book; a few look doubtful, so tap Verify on anything that surprises you. Your ticks, stars and settings are kept in this browser only.</div></footer>
+<footer class="band foot"><div class="wrap">Built from your MCQ backup of 9 Dec 2026: 3,968 questions, with 113 exact repeats merged. Answers are as given in the source book; a few look doubtful, so tap Verify to search anything that surprises you on Google. Your ticks, stars and settings are kept in this browser only.</div></footer>
 
 <script>
 {
@@ -281,7 +287,7 @@ function boot(D){
 const CH=D.ch, Q=D.q;
 const TAGS=[['d','Definitions'],['y','Numbers & years'],['p','People & firsts'],['m','"All / both" answers'],['n','NOT / odd one out']];
 const KEY='forestryNotes.v1';
-let S={ch:0,q:'',tag:'',recall:false,hideL:false,starO:false,flagO:false,shuf:false,fs:17,learned:[],stars:null,doubt:[],cx:''};
+let S={ch:0,q:'',tag:'',recall:false,hideL:false,starO:false,flagO:false,shuf:false,fs:17,learned:[],stars:null,doubt:[],srs:{},newDay:'',newDone:0,newLimit:20};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const learned=new Set(S.learned);
 const stars=new Set(S.stars||Q.filter(x=>x[7]).map(x=>x[8]));
@@ -322,7 +328,7 @@ function card(x,i){
   const tg=TAGS.filter(t=>x[6].includes(t[0])).map(t=>t[1])[0]||'';
   return '<li class="c'+(ok?' ok':'')+(doubt.has(id)?' dbt':'')+'" data-id="'+id+'"><span class="n">'+(i+1)+'</span><div><div class="st">'+hl(st.s)+'</div>'+ans+
    '<ol class="opts">'+x[3].map((o,k)=>'<li class="'+(k===x[4]?'r':'')+'"><b>'+'ABCD'[k]+'</b>'+o+'</li>').join('')+'</ol>'+
-   '<div class="acts"><button class="act l'+(ok?' on':'')+'" data-a="l" aria-pressed="'+ok+'">'+IC.l+(ok?'Learned':'Got it')+'</button><button class="act s'+(sr?' on':'')+'" data-a="s" aria-pressed="'+sr+'">'+IC.s+(sr?'Starred':'Star')+'</button><button class="act" data-a="o">'+IC.o+'Options</button><button class="act" data-a="v">'+IC.v+'Verify</button>'+(S.q?'<span class="tagl">'+esc(CH[x[0]])+'</span>':tg?'<span class="tagl">'+esc(tg)+'</span>':'')+'</div></div></li>';
+   '<div class="acts"><button class="act l'+(ok?' on':'')+'" data-a="l" aria-pressed="'+ok+'">'+IC.l+(ok?'Learned':'Got it')+'</button><button class="act s'+(sr?' on':'')+'" data-a="s" aria-pressed="'+sr+'">'+IC.s+(sr?'Starred':'Star')+'</button><button class="act" data-a="o">'+IC.o+'Options</button><button class="act" data-a="v" title="Search this fact on Google">'+IC.v+'Verify</button><button class="act d'+(doubt.has(id)?' on':'')+'" data-a="d" aria-pressed="'+doubt.has(id)+'">'+(doubt.has(id)?'Doubtful':'Doubt')+'</button>'+(S.q?'<span class="tagl">'+esc(CH[x[0]])+'</span>':tg?'<span class="tagl">'+esc(tg)+'</span>':'')+'</div></div></li>';
 }
 function renderList(reset){
   if(reset){order=filtered();shown=50}
@@ -383,12 +389,13 @@ $('cards').addEventListener('click',e=>{
   const rv=e.target.closest('.ans,.blank');if(rv&&S.recall){rv.classList.toggle('shown');return}
   const b=e.target.closest('.act');if(!b)return;
   if(b.dataset.a==='o'){c.querySelector('.opts').classList.toggle('open');return}
-  if(b.dataset.a==='v'){openV(Q.find(x=>x[8]===id));return}
+  if(b.dataset.a==='v'){google(Q.find(x=>x[8]===id));return}
+  if(b.dataset.a==='d'){doubt.has(id)?doubt.delete(id):doubt.add(id);save();const on=doubt.has(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'Doubtful':'Doubt';c.classList.toggle('dbt',on);return}
   const set=b.dataset.a==='l'?learned:stars;set.has(id)?set.delete(id):set.add(id);save();
   const on=set.has(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
   b.lastChild.textContent=b.dataset.a==='l'?(on?'Learned':'Got it'):(on?'Starred':'Star');
   if(b.dataset.a==='l'){c.classList.toggle('ok',on);renderHead();renderChips();drawForest()}
-  renderStats();
+  renderStats();if(b.dataset.a==='s')revBadge();
 });
 
 // quiz
@@ -422,52 +429,105 @@ $('dlg').addEventListener('click',e=>{if(e.target.id==='dlg'){$('dlg').classList
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&QZ){$('dlg').classList.remove('open');QZ=null}});
 $('quizB').addEventListener('click',startQuiz);
 
-// verify
-let VX=null,gReady=false,wT;
+// verify: straight to Google (opens over the app when installed), question copied too
 const ansTxt=x=>plain(x[5]?x[5].join(', '):x[2]);
 const qTxt=x=>plain(x[1]).replace(/_{2,}|…+|\.{4,}/g,' ').replace(/\s+/g,' ').trim();
-function links(){const v=$('vin').value;$('vg').href='https://www.google.com/search?q='+encodeURIComponent(v);$('vw').href='https://en.wikipedia.org/w/index.php?search='+encodeURIComponent(v)}
-function openV(x){VX=x;$('vfact').innerHTML=x[1]+' <b>→ '+(x[5]?x[5].join(', '):x[2])+'</b>';
- $('vin').value=qTxt(x).replace(/[:?]$/,'')+' '+ansTxt(x);links();setFlag();$('vs').classList.add('open');tab(S.cx?1:2);}
-function setFlag(){const on=doubt.has(VX[8]);$('vf').classList.toggle('on',on);$('vf').textContent=on?'Marked doubtful':'Mark doubtful'}
-function tab(n){$('tg1').setAttribute('aria-selected',n===1);$('tg2').setAttribute('aria-selected',n===2);$('vpg').hidden=n!==1;$('vpw').hidden=n!==2;n===1?gRun():wRun()}
-function gRun(){const box=$('gbox');
- if(!S.cx){box.innerHTML='<p class="note">To see Google results right here, add your free Google search engine ID in Settings. For now, use <b>Open in Google</b> above.</p><button class="tg" id="g2s">Open Settings</button>';return}
- if(!gReady){box.innerHTML='<p class="note">Loading Google…</p>';
-  window.__gcse={parsetags:'explicit',callback:()=>{gReady=true;gRun()}};
-  const s=document.createElement('script');s.src='https://cse.google.com/cse.js?cx='+encodeURIComponent(S.cx);s.onerror=()=>{box.innerHTML='<p class="note">Google search could not load (offline, or the ID is wrong).</p>'};document.head.appendChild(s);return}
- box.innerHTML='<div id="gres"></div>';
- const el=google.search.cse.element;
- el.render({div:'gres',tag:'searchresults-only',gname:'fv',attributes:{enableHistory:false,linkTarget:'_blank'}});
- el.getElement('fv').execute($('vin').value);
+function google(x){
+  const q=qTxt(x).replace(/[:?]$/,'')+' '+ansTxt(x);
+  try{navigator.clipboard.writeText(q)}catch(e){}
+  window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener');
 }
-async function wRun(){const ul=$('wres'),q=$('vin').value;
- if(!navigator.onLine){ul.innerHTML='<li class="note">You are offline. Connect to check this fact.</li>';return}
- ul.innerHTML='<li class="note">Searching Wikipedia…</li>';
- try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=6&srsearch='+encodeURIComponent(q));const j=await r.json();
-  const h=(j.query&&j.query.search)||[];
-  if(!h.length){ul.innerHTML='<li class="note">No Wikipedia pages found. Try fewer words, e.g. just the answer.</li>';return}
-  ul.innerHTML=h.map(p=>'<li><a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(p.title.replace(/ /g,'_'))+'" target="_blank" rel="noopener">'+esc(p.title)+'</a><p>'+esc(p.snippet.replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/&#039;/g,"'"))+'… <button class="more" data-t="'+esc(p.title)+'">Read summary</button></p></li>').join('');
- }catch(e){ul.innerHTML='<li class="note">Wikipedia did not answer. Use Open in Google above.</li>'}}
-$('wres').addEventListener('click',async e=>{const b=e.target.closest('.more');if(!b)return;const p=b.parentNode;
- try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(b.dataset.t.replace(/ /g,'_')));const j=await r.json();p.textContent=j.extract||'No summary available.'}catch(err){b.textContent='Could not load'}});
-$('vin').addEventListener('input',()=>{links();clearTimeout(wT);wT=setTimeout(()=>tab($('tg1').getAttribute('aria-selected')==='true'?1:2),600)});
-$('vin').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(wT);tab($('tg1').getAttribute('aria-selected')==='true'?1:2)}});
-$('tg1').addEventListener('click',()=>tab(1));$('tg2').addEventListener('click',()=>tab(2));
-$('vf').addEventListener('click',()=>{const id=VX[8];doubt.has(id)?doubt.delete(id):doubt.add(id);save();setFlag();renderList(false)});
-const closeV=()=>$('vs').classList.remove('open');
-$('vx').addEventListener('click',closeV);$('vs').addEventListener('click',e=>{if(e.target.id==='vs')closeV()});
-$('gbox').addEventListener('click',e=>{if(e.target.id==='g2s'){closeV();openS()}});
+
+// cards: every starred fact is a flashcard, scheduled the Anki way (learning steps, then SM-2 intervals)
+const MIN=60e3,DAY=864e5,STEPS=[1,10],LEARN_AHEAD=20*MIN;
+const today=()=>{const d=new Date(Date.now()-4*36e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}; // day rolls over at 4am, like Anki
+const endOfDay=()=>{const d=new Date(Date.now()-4*36e5);d.setHours(24+4,0,0,0);return d.getTime()};
+function dayReset(){if(S.newDay!==today()){S.newDay=today();S.newDone=0}}
+const isNew=id=>!S.srs[id];
+function counts(){dayReset();const now=Date.now(),eod=endOfDay();let n=0,l=0,d=0;
+  stars.forEach(id=>{const c=S.srs[id];if(!c)n++;else if(c.q==='l'){if(c.due<=now+LEARN_AHEAD)l++}else if(c.due<eod)d++});
+  return {n:Math.min(n,Math.max(0,S.newLimit-S.newDone)),l,d}}
+function revBadge(){const c=counts(),t=c.n+c.l+c.d;$('revN').textContent=t;$('revN').style.opacity=t?1:.45}
+// what each button would do: returns the new card state
+function nextState(c,g){
+  const now=Date.now();c=c?{...c}:{q:'l',st:0,iv:0,ef:2.5,rp:0,lp:0};
+  if(c.q==='l'){ // learning or relearning
+    if(g===1){c.st=0;c.due=now+STEPS[0]*MIN}
+    else if(g===2){c.due=now+(c.st===0?Math.round((STEPS[0]+STEPS[1])/2):STEPS[c.st])*MIN}
+    else if(g===3){c.st++;if(c.st<STEPS.length)c.due=now+STEPS[c.st]*MIN;else{c.q='r';c.iv=c.iv||1;c.due=endOfDay()+(c.iv-1)*DAY}}
+    else{c.q='r';c.iv=Math.max(c.iv?c.iv+1:4,4);c.due=endOfDay()+(c.iv-1)*DAY}
+  }else{ // review
+    const late=Math.max(0,(now-c.due)/DAY);
+    if(g===1){c.lp++;c.ef=Math.max(1.3,c.ef-.2);c.iv=1;c.q='l';c.st=1;c.due=now+STEPS[1]*MIN}
+    else{ // Hard < Good < Easy, always
+      const hard=Math.max(c.iv+1,Math.round(c.iv*1.2)),good=Math.max(hard+1,Math.round((c.iv+late/2)*c.ef)),easy=Math.max(good+1,Math.round((c.iv+late)*c.ef*1.3));
+      if(g===2)c.ef=Math.max(1.3,c.ef-.15);if(g===4)c.ef+=.15;
+      c.iv=[0,0,hard,good,easy][g];c.due=endOfDay()+(c.iv-1)*DAY}
+  }
+  c.rp++;return c}
+const lab=c=>c.q==='r'?fmt(c.iv*DAY):fmt(c.due-Date.now());
+const fmt=ms=>{const m=ms/MIN;if(m<60)return Math.max(1,Math.round(m))+'m';const h=m/60;if(h<24)return Math.round(h)+'h';const d=ms/DAY;if(d<30)return Math.round(d)+'d';if(d<365)return (d/30).toFixed(1).replace(/\.0$/,'')+'mo';return (d/365).toFixed(1).replace(/\.0$/,'')+'y'};
+let RV=null;
+function pickCard(){
+  dayReset();const now=Date.now(),eod=endOfDay(),ids=[...stars];
+  const learn=ids.filter(id=>S.srs[id]&&S.srs[id].q==='l'&&S.srs[id].due<=now).sort((a,b)=>S.srs[a].due-S.srs[b].due);
+  if(learn.length)return learn[0];
+  const due=ids.filter(id=>S.srs[id]&&S.srs[id].q==='r'&&S.srs[id].due<eod).sort((a,b)=>S.srs[a].due-S.srs[b].due);
+  const nw=S.newDone<S.newLimit?ids.filter(isNew):[];
+  // mix new cards in among reviews, like Anki
+  if(due.length&&nw.length)return (RV.cnt%4===3)?nw[0]:due[0];
+  if(due.length)return due[0];if(nw.length)return nw[0];
+  const ahead=ids.filter(id=>S.srs[id]&&S.srs[id].q==='l'&&S.srs[id].due<=now+LEARN_AHEAD).sort((a,b)=>S.srs[a].due-S.srs[b].due);
+  return ahead.length?ahead[0]:null}
+function openR(){RV={cnt:0,show:false,id:null,undo:null};$('rdlg').classList.add('open');drawR()}
+function closeR(){$('rdlg').classList.remove('open');RV=null;revBadge();renderList(false)}
+function drawR(){
+  const B=$('rbox'),c=counts(),head='<div class="qtop"><span class="rcount"><span class="n" title="New">'+c.n+'</span><span class="l" title="Learning">'+c.l+'</span><span class="d" title="To review">'+c.d+'</span></span><span style="display:flex;gap:6px">'+(RV.undo?'<button class="act" id="ru">Undo</button>':'')+'<button class="act" id="rx">Close</button></span></div>';
+  RV.id=pickCard();RV.show=false;
+  if(RV.id==null){const nx=[...stars].map(id=>S.srs[id]).filter(Boolean).map(c=>c.due).sort((a,b)=>a-b)[0];
+    B.innerHTML=head+'<div class="rv"><div class="front">'+(stars.size?'Congratulations! You have finished your starred cards for now.':'No starred facts yet.')+'</div><p class="note">'+(stars.size?(nx?'Next card is due in '+fmt(Math.max(MIN,nx-Date.now()))+'.':'')+(S.newDone>=S.newLimit&&[...stars].some(isNew)?' Today’s limit of '+S.newLimit+' new cards is reached; change it in Settings.':''):'Tap <b>Star</b> on any fact and it becomes a flashcard here.')+'</p></div>';return}
+  const x=Q.find(q=>q[8]===RV.id),st=stemHtml(x),cs=S.srs[RV.id];
+  const back=st.fill?'':(x[5]?'<div class="a">'+(x[2].match(/all/i)?'All of these:':'Both:')+'</div><ul>'+x[5].map(o=>'<li>'+o+'</li>').join('')+'</ul>':'<div class="a">'+x[2]+'</div>');
+  B.innerHTML=head+'<div class="rv" id="rv"><div class="meta">'+esc(CH[x[0]])+(cs?'':' · new')+(doubt.has(RV.id)?' · <span style="color:#d1453b">doubtful</span>':'')+'</div><div class="front">'+st.s+'</div><div class="back">'+back+
+   '<div class="rtools"><button class="act" id="rg">'+IC.v+'Google</button><button class="act" id="rs">'+IC.s+'Unstar</button></div></div></div>'+
+   '<button class="tg q showb" id="rshow">Show answer</button><div class="grades" id="rgr" hidden>'+
+   [1,2,3,4].map(g=>'<button class="g'+g+'" data-g="'+g+'"><small>'+lab(nextState(cs,g))+'</small>'+['Again','Hard','Good','Easy'][g-1]+'</button>').join('')+'</div>';
+  $('rshow').focus()}
+function reveal(){if(!RV||RV.show||RV.id==null)return;RV.show=true;$('rv').classList.add('show');$('rshow').hidden=true;$('rgr').hidden=false}
+function grade(g){if(!RV||!RV.show)return;const id=RV.id,was=S.srs[id];
+  RV.undo={id,was,newDone:S.newDone};if(!was)S.newDone++;
+  S.srs[id]=nextState(was,g);RV.cnt++;save();drawR()}
+$('rbox').addEventListener('click',e=>{
+  if(!RV)return;const t=e.target;
+  if(t.closest('#rx'))return closeR();
+  if(t.closest('#ru')){const u=RV.undo;if(u){u.was?S.srs[u.id]=u.was:delete S.srs[u.id];S.newDone=u.newDone;RV.undo=null;save();drawR()}return}
+  if(t.closest('#rshow'))return reveal();
+  if(t.closest('#rg'))return google(Q.find(q=>q[8]===RV.id));
+  if(t.closest('#rs')){stars.delete(RV.id);save();renderStats();RV.undo=null;drawR();return}
+  const b=t.closest('[data-g]');if(b)return grade(+b.dataset.g);
+  if(t.closest('.rv')&&!RV.show)reveal();
+});
+$('rdlg').addEventListener('click',e=>{if(e.target.id==='rdlg')closeR()});
+document.addEventListener('keydown',e=>{if(!RV||e.target.tagName==='INPUT')return;
+  if(e.key==='Escape')return closeR();
+  if((e.key===' '||e.key==='Enter')&&!RV.show){e.preventDefault();return reveal()}
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();return grade(3)}
+  if(/^[1-4]$/.test(e.key))grade(+e.key);
+  if(e.key==='s'||e.key==='/')RV.id!=null&&google(Q.find(q=>q[8]===RV.id));
+  if(e.key==='z'&&RV.undo)$('ru').click();
+});
+$('revB').addEventListener('click',openR);
+
 // settings
-function openS(){$('cx').value=S.cx||'';save();$('bk').value=JSON.stringify({learned:S.learned,stars:S.stars,doubt:S.doubt});$('ss').classList.add('open')}
+function openS(){save();$('nl').value=S.newLimit;$('bk').value=JSON.stringify({learned:S.learned,stars:S.stars,doubt:S.doubt,srs:S.srs});$('ss').classList.add('open')}
 $('setB').addEventListener('click',openS);
 $('sx').addEventListener('click',()=>$('ss').classList.remove('open'));$('ss').addEventListener('click',e=>{if(e.target.id==='ss')$('ss').classList.remove('open')});
-$('cx').addEventListener('change',()=>{const v=$('cx').value.trim();if(v!==S.cx){S.cx=v;save();if(gReady){location.reload()}}});
+$('nl').addEventListener('change',()=>{const v=Math.round(+$('nl').value);if(v>=1&&v<=500){S.newLimit=v;save();revBadge()}else $('nl').value=S.newLimit});
 $('bkc').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('bk').value);$('bkn').textContent='Copied. Paste it into Settings on your other device.'}catch(e){$('bk').select();$('bkn').textContent='Select-all is done; copy it with your keyboard or long-press.'}});
-$('bkr').addEventListener('click',()=>{try{const o=JSON.parse($('bk').value);learned.clear();stars.clear();doubt.clear();(o.learned||[]).forEach(v=>learned.add(v));(o.stars||[]).forEach(v=>stars.add(v));(o.doubt||[]).forEach(v=>doubt.add(v));save();all(false);$('bkn').textContent='Progress restored.'}catch(e){$('bkn').textContent='That text is not a valid backup.'}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeV();$('ss').classList.remove('open')}});
+$('bkr').addEventListener('click',()=>{try{const o=JSON.parse($('bk').value);learned.clear();stars.clear();doubt.clear();(o.learned||[]).forEach(v=>learned.add(v));(o.stars||[]).forEach(v=>stars.add(v));(o.doubt||[]).forEach(v=>doubt.add(v));if(o.srs)S.srs=o.srs;save();all(false);revBadge();$('bkn').textContent='Progress restored.'}catch(e){$('bkn').textContent='That text is not a valid backup.'}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('ss').classList.remove('open')});
 
-$('q').value=S.q||'';setTg();all(true);
+$('q').value=S.q||'';setTg();all(true);revBadge();setInterval(revBadge,60000);
 }
 }
 </script>
